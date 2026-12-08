@@ -20,8 +20,16 @@ The Animal Shelter Dashboard is a Python web dashboard that helps Grazioso Salva
 - Moved the breed chart's counting into a MongoDB **aggregation pipeline** (`$match`, `$group`, `$sort`), so the app no longer pulls every document just to count breeds
 - Fixed `update()` so it applies new values with `$set` itself instead of requiring the caller to remember it
 
+## Results
+
+- **Tests:** I wrote 17 unit tests for the data layer covering validation, the empty-query safeguards, the rescue queries and the breed aggregation. They run against a temporary test database and all pass
+- **Index benchmark:** using MongoDB's `explain()` statistics, a collection scan examined all 10,000 documents for every rescue profile, while the indexed queries examined only 17, 5 and 4. They ran roughly 10 to 13 times faster (about 0.3 to 0.4 ms versus about 4 ms). The dataset is small and I tested on one machine, so the relative gain matters more than the absolute times
+- **Authentication:** I tested the environment-based connection against a local MongoDB server started with authentication enabled, using a least-privilege user. The correct credentials connected, and no credentials or a wrong password were rejected
+
 ## What I learned
 
-The biggest lesson was that database work is more than getting queries to return the right data. The decisions around the queries matter just as much: where credentials live, which fields are allowed in, and what happens when something fails. I also learned to design an index around how the app actually filters, with equality, `$in` and range fields, instead of indexing columns at random. Moving the queries into the data layer made the dashboard code much shorter and meant the rescue rules lived in only one place.
+The biggest lesson was that database work is more than getting queries to return the right data. The decisions around the queries matter just as much: where credentials live, which fields are allowed in, and what happens when something fails. I also learned to design an index around how the app actually filters, with equality, `$in` and range fields, instead of indexing columns at random. Moving the queries into the data layer made the dashboard code much shorter and meant the rescue rules lived in only one place. Measuring the index changed it from an assumption into a result, and the authentication test showed me that settings which work on an open local server still need to be proven against one that enforces credentials.
+
+**Limits:** the tests run against a live local MongoDB, I have no automated tests for the dashboard interface, and the authentication test used a separate local server rather than a real deployment.
 
 **Code:** [View on GitHub](https://github.com/summstin/animal-shelter-dashboard)
