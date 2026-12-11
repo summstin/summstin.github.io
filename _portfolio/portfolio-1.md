@@ -16,7 +16,7 @@ The Weight Tracker is an Android app that lets users create an account, track th
 - Added a **database migration** so existing user data is kept when the app is updated
 - Split a large screen class into smaller components, including a ViewModel, services, and a repository
 - Moved database operations off the main thread using coroutines
-- Added input validation and wrote 32 unit tests to check app functionality and make sure users cannot access or modify someone else's records
+- Added input validation and wrote 49 unit tests to check app functionality and make sure users cannot access or modify someone else's records
 
 ## What I learned
 
