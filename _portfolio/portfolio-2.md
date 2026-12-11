@@ -22,11 +22,11 @@ The Weight Tracker is an Android app that lets users track their weight, set a g
 
 | Entries | Memory setup | Memory per query | SQLite per query |
 |---|---|---|---|
-| 1,000 | 72.1 ms | 54.6 µs | 107.7 µs |
-| 10,000 | 42.8 ms | 16.0 µs | 67.2 µs |
-| 100,000 | 363.1 ms | 14.7 µs | 83.1 µs |
+| 1,000 | 69.3 ms | 50.5 µs | 91.9 µs |
+| 10,000 | 45.7 ms | 17.5 µs | 70.6 µs |
+| 100,000 | 403.1 ms | 15.3 µs | 77.8 µs |
 
-Measured with `RangeBenchmarkTest` on an Android emulator using a fixed random seed (42). For each size, I timed 200 random 30-day range queries per approach after 50 uncounted warm-up queries, and the per-query figures are the average of those 200. Setup time was measured once per size, and the test confirms both approaches return the same number of entries. Because this is a single emulator session, the ratios matter more than the exact times. The in-memory approach was faster per query, but its setup cost only pays off after roughly 840 to 5,300 queries. The app rebuilds its data on each reload and asks one question, so SQLite's indexed query is the better fit for how the app is actually used.
+Each figure is the average of three runs of `RangeBenchmarkTest` on the same Android emulator. The per-query ranges across runs were narrow: 49.2 to 51.5 µs and 86.5 to 95.0 µs at 1,000 entries, 17.1 to 18.1 µs and 70.0 to 71.1 µs at 10,000, and 14.9 to 16.1 µs and 74.0 to 81.9 µs at 100,000. Setup time varied more at 100,000 entries, from 361.3 to 464.0 ms. The test confirms both approaches return the same number of entries. Because this is one emulator, the ratios matter more than the exact times. The in-memory approach was faster per query, but its setup cost only pays off after roughly 860 to 6,450 queries. The app rebuilds its data on each reload and asks one question, so SQLite's indexed query is the better fit for how the app is actually used.
 
 ## What I learned
 
